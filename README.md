@@ -232,4 +232,4 @@ devbox run -- task check   # the checks, of which there are none yet, since the 
 
 Before each commit the hook runs `task pre-commit`. Stage everything first (`git add -A`): the hook refuses a commit that leaves changes unstaged or files untracked.
 
-To run parallel Claude Code sessions, each in its own worktree, start each with `task agent:start` from the repository root. That needs the agent-worktrees repository checked out at `~/projects/agent-worktrees`; the other tasks work without it.
+To run parallel Claude Code sessions, each in its own worktree, start each with `task agent:start` from the repository root. That needs the agent-worktrees repository checked out at `~/projects/go/agent-worktrees`; the other tasks work without it.
