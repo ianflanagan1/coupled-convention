@@ -222,3 +222,14 @@ To share it with a repository's contributors, copy the skill into its `.claude/s
 ### Hooks
 
 A skill's description doesn't guarantee Claude loads it just because it's editing a marked line. coupled's `coupled-hook` does: as a `PostToolUse` hook on Read it shows Claude the groups in each file it reads, and as a `PreToolUse` hook on Edit, MultiEdit and Write it stops the first edit to a marked line in a session until Claude has seen the group. [Its README](https://github.com/ianflanagan1/coupled#the-claude-code-hooks) says how to add them to `~/.claude/settings.json`.
+
+## Development
+
+```sh
+devbox run -- task setup   # once after cloning: turn on the git pre-commit hook
+devbox run -- task check   # the checks, of which there are none yet, since the repository holds only the skill's Markdown
+```
+
+Before each commit the hook runs `task pre-commit`. Stage everything first (`git add -A`): the hook refuses a commit that leaves changes unstaged or files untracked.
+
+To run parallel Claude Code sessions, each in its own worktree, start each with `task agent:start` from the repository root. That needs the agent-worktrees repository checked out at `~/projects/agent-worktrees`; the other tasks work without it.
